@@ -18,6 +18,7 @@ These sources are extracted from the [Skill Factory](https://github.com/MingTian
 ├── .github/
 │   ├── dependabot.yml
 │   └── workflows/ci.yml
+├── evals/routing-cases.json
 ├── skills/
 │   ├── skill-creator/
 │   │   ├── SKILL.md
@@ -109,7 +110,7 @@ Reference validation covers Markdown links and backticked support paths under `r
 python -m unittest discover -s tests -v
 ```
 
-The GitHub Actions workflow runs the tests, validators, and schema parsing on Windows and Linux with Python 3.10 and 3.12. It also installs both Skills into a temporary root and validates the installed copies.
+The GitHub Actions workflow runs the tests, validators, and schema parsing on Windows and Linux with Python 3.10 and 3.12. It also installs both Skills into a temporary root and validates the installed copies. `evals/routing-cases.json` is a human-run routing fixture: the test suite checks its shape and coverage, but does not execute the host's trigger selection.
 
 ## Security and boundaries
 

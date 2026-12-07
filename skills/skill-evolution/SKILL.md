@@ -1,6 +1,6 @@
 ---
 name: skill-evolution
-description: Continuously observe, diagnose, and improve existing Agent Skills using available feedback and outcome evidence while preserving each Skill's established purpose and behavior.
+description: Continuously observe, diagnose, and improve existing Agent Skills using available feedback and outcome evidence while preserving each Skill's established purpose and behavior. Do not use for creating a new Skill (use skill-creator) or one-off output fixes that should not change a Skill.
 ---
 
 # Skill Evolution

@@ -16,6 +16,9 @@ class CreatorValidationTests(unittest.TestCase):
         for name in SHARED:
             self.assertTrue((SCRIPTS / name).is_file(), name)
 
+    def test_creator_package_includes_delivery_note(self):
+        self.assertTrue((CREATOR / "templates" / "delivery-note.md").is_file())
+
     def test_creator_validators_accept_creator_package(self):
         commands = [
             [sys.executable, str(SCRIPTS / "validate_skill.py"), "--skill", str(CREATOR)],
