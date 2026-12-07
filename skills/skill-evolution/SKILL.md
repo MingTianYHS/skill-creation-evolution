@@ -38,11 +38,11 @@ If a requested change materially changes the Skill's purpose, recommend creating
 8. Treat workspace/runtime/log/cache/temporary/secret/credential data as protected and exclude it from candidate manifests and releases. Resolve ignored source files explicitly; never silently omit or force-add them.
 9. For non-Git sources, allow read-only inventory/diagnosis, but never initialize Git without explicit user authorization.
 10. For Git-managed Skills, edit the actual tracked Skill files on a branch. Worktree mode is the default; in-place branch mode is opt-in and requires explicit acknowledgment because it changes the checked-out Skill directory. Never edit a checkout while a live Agent may be reading it.
-8. Define acceptance and regression tests before editing; preserve unrelated proven behavior.
-9. Prefer the smallest evidence-backed change and preserve the Skill's declared purpose.
-10. Never self-approve or auto-publish. Approval binds the exact candidate hash and destination.
-11. Do not store secrets, credentials, full private conversations, or unnecessary runtime payloads.
-12. Do not claim improvement without evidence from acceptance criteria and subsequent outcome observations.
+11. Define acceptance and regression tests before editing; preserve unrelated proven behavior.
+12. Prefer the smallest evidence-backed change and preserve the Skill's declared purpose.
+13. Never self-approve or auto-publish. Approval binds the exact candidate hash and destination.
+14. Do not store secrets, credentials, full private conversations, or unnecessary runtime payloads.
+15. Do not claim improvement without evidence from acceptance criteria and subsequent outcome observations.
 
 ## Evidence availability
 
