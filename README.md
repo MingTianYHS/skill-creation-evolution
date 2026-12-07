@@ -89,19 +89,19 @@ The full operator walkthrough is in [`skills/skill-evolution/USER_GUIDE.md`](ski
 
 ## Validation
 
-The Evolution package bundles the shared validators. They can validate either Skill:
+Each Skill bundles the shared validators. Validate each package with its own copies:
 
 ```bash
-python skills/skill-evolution/scripts/validate_skill.py --skill skills/skill-creator
-python skills/skill-evolution/scripts/validate_structure.py --skill skills/skill-creator --distributable
-python skills/skill-evolution/scripts/validate_references.py --skill skills/skill-creator
+python skills/skill-creator/scripts/validate_skill.py --skill skills/skill-creator
+python skills/skill-creator/scripts/validate_structure.py --skill skills/skill-creator --distributable
+python skills/skill-creator/scripts/validate_references.py --skill skills/skill-creator
 
 python skills/skill-evolution/scripts/validate_skill.py --skill skills/skill-evolution
 python skills/skill-evolution/scripts/validate_structure.py --skill skills/skill-evolution --distributable
 python skills/skill-evolution/scripts/validate_references.py --skill skills/skill-evolution
 ```
 
-These checks are static and deterministic. They do not prove live DSH trigger selection, Agent behavior, or end-to-end installation on a real host.
+Reference validation covers Markdown links and backticked support paths under `references/`, `scripts/`, and `schemas/`. These checks are static and deterministic. They do not prove live DSH trigger selection, Agent behavior, or end-to-end installation on a real host.
 
 ## Tests
 

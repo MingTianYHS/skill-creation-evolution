@@ -44,17 +44,17 @@ jobs:
 
       - name: Validate Skill metadata
         run: |
-          python skills/skill-evolution/scripts/validate_skill.py --skill skills/skill-creator
+          python skills/skill-creator/scripts/validate_skill.py --skill skills/skill-creator
           python skills/skill-evolution/scripts/validate_skill.py --skill skills/skill-evolution
 
       - name: Validate Skill structure
         run: |
-          python skills/skill-evolution/scripts/validate_structure.py --skill skills/skill-creator --distributable
+          python skills/skill-creator/scripts/validate_structure.py --skill skills/skill-creator --distributable
           python skills/skill-evolution/scripts/validate_structure.py --skill skills/skill-evolution --distributable
 
       - name: Validate local references
         run: |
-          python skills/skill-evolution/scripts/validate_references.py --skill skills/skill-creator
+          python skills/skill-creator/scripts/validate_references.py --skill skills/skill-creator
           python skills/skill-evolution/scripts/validate_references.py --skill skills/skill-evolution
 
       - name: Install both Skills into a temporary root
@@ -64,7 +64,9 @@ jobs:
 
       - name: Validate installed Skills
         run: |
-          python skills/skill-evolution/scripts/validate_skill.py --skill "${{ runner.temp }}/skills/skill-creator"
-          python skills/skill-evolution/scripts/validate_structure.py --skill "${{ runner.temp }}/skills/skill-creator" --distributable
-          python skills/skill-evolution/scripts/validate_skill.py --skill "${{ runner.temp }}/skills/skill-evolution"
-          python skills/skill-evolution/scripts/validate_structure.py --skill "${{ runner.temp }}/skills/skill-evolution" --distributable
+          python "${{ runner.temp }}/skills/skill-creator/scripts/validate_skill.py" --skill "${{ runner.temp }}/skills/skill-creator"
+          python "${{ runner.temp }}/skills/skill-creator/scripts/validate_structure.py" --skill "${{ runner.temp }}/skills/skill-creator" --distributable
+          python "${{ runner.temp }}/skills/skill-creator/scripts/validate_references.py" --skill "${{ runner.temp }}/skills/skill-creator"
+          python "${{ runner.temp }}/skills/skill-evolution/scripts/validate_skill.py" --skill "${{ runner.temp }}/skills/skill-evolution"
+          python "${{ runner.temp }}/skills/skill-evolution/scripts/validate_structure.py" --skill "${{ runner.temp }}/skills/skill-evolution" --distributable
+          python "${{ runner.temp }}/skills/skill-evolution/scripts/validate_references.py" --skill "${{ runner.temp }}/skills/skill-evolution"
