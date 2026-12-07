@@ -15,7 +15,9 @@ These sources are extracted from the [Skill Factory](https://github.com/MingTian
 
 ```text
 .
-├── .github/workflows/ci.yml
+├── .github/
+│   ├── dependabot.yml
+│   └── workflows/ci.yml
 ├── skills/
 │   ├── skill-creator/
 │   │   ├── SKILL.md
@@ -31,7 +33,9 @@ These sources are extracted from the [Skill Factory](https://github.com/MingTian
 ├── tests/test_handoff_validator.py
 ├── .gitattributes
 ├── .gitignore
-└── README.md
+├── LICENSE
+├── README.md
+└── SECURITY.md
 ```
 
 ## Requirements
@@ -116,9 +120,12 @@ The GitHub Actions workflow runs the tests, validators, and schema parsing on Wi
 - Approval binds the exact candidate hash and destination; there is no auto-approval or auto-publication.
 - No passive DSH telemetry is assumed or required. Observations come from explicitly supplied evidence.
 - The two Skills own separate business records and do not share a Workspace.
+- Report suspected vulnerabilities through GitHub private vulnerability reporting; do not open a public issue. See [SECURITY.md](SECURITY.md).
 
 ## Provenance
 
 Extracted from `MingTianYHS/skill-factory` at commit [`d939710`](https://github.com/MingTianYHS/skill-factory/commit/d939710218d71b840d971302243f72bcc5495b40) (branch `fix/2.2.0-post-merge-hardening`, PR #3).
 
-No license is declared in this repository.
+## License
+
+MIT — see [LICENSE](LICENSE).
