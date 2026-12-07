@@ -156,6 +156,45 @@ def load_candidate(proposal_id):
     if has_symlink_component(expected_content) or not expected_content.is_dir():
         raise ValueError("Candidate content path is missing or unsafe")
     return folder, record, path
+def _normalized_manifest(root):
+    entries = {}
+    for path in iter_skill_files(root, exclude_runtime_data=True):
+        relative = path.relative_to(root).as_posix()
+        data = path.read_bytes().replace(b"\r\n", b"\n")
+        entries[relative] = hashlib.sha256(data).hexdigest()
+    return entries
+
+
+def _manifests_differ_only_by_line_endings(source, content):
+    return _normalized_manifest(source) == _normalized_manifest(content)
+
+
+def _differing_manifest_paths(base_manifest, candidate_manifest):
+    base = {item["path"]: item.get("sha256") for item in base_manifest}
+    candidate = {item["path"]: item.get("sha256") for item in candidate_manifest}
+    return sorted(path for path in set(base) | set(candidate) if base.get(path) != candidate.get(path))
+
+
+def _discard_candidate_artifacts(repo, editing_mode, worktree, branch, base_branch):
+    """Best-effort cleanup for a candidate that was created but never registered."""
+    if worktree is not None:
+        try:
+            run_git(repo, ["worktree", "remove", "--force", str(worktree)])
+        except (GitError, OSError):
+            pass
+    if editing_mode == "in_place":
+        try:
+            current = run_git(repo, ["branch", "--show-current"]).stdout.strip()
+            if current == branch:
+                run_git(repo, ["switch", base_branch])
+        except (GitError, OSError):
+            pass
+    try:
+        run_git(repo, ["branch", "-D", branch])
+    except (GitError, OSError):
+        pass
+
+
 def prepare_candidate(*, proposal_id, repository, skill_path, source_scope, accepted_by,
                       editing_mode="worktree", acknowledge_live_checkout=False):
     if source_scope not in {"user", "project"}:
@@ -226,25 +265,44 @@ def prepare_candidate(*, proposal_id, repository, skill_path, source_scope, acce
     if has_symlink_component(folder) or folder.exists():
         raise ValueError("Candidate record already exists for this proposal")
     branch = f"sf/evolution/{proposal['skill_id']}/{proposal_id}"
-    if editing_mode == "worktree":
-        repo_key = hashlib.sha256(str(repo).casefold().encode("utf-8")).hexdigest()[:16]
-        worktree = Path(tempfile.gettempdir()) / "skill-evolution-worktrees" / repo_key / proposal_id
-        create_worktree(repo, worktree, branch, status.head)
-        content = worktree if relative == "." else worktree.joinpath(*PurePosixPath(relative).parts)
-        worktree_value = str(worktree)
-    else:
-        # The existing checkout is switched to a new branch at the exact baseline.
-        # The contents remain unchanged until the operator edits this branch.
-        create_branch(repo, branch, status.head)
-        worktree = None
-        content = source
-        worktree_value = None
-    candidate_manifest = file_manifest(content, exclude_runtime_data=True)
-    if candidate_manifest != base_manifest:
-        raise ValueError(
-            "Candidate file manifest differs from the source baseline after protected runtime data "
-            "is excluded; review source/Worktree consistency before editing."
-        )
+    worktree = None
+    created = False
+    try:
+        if editing_mode == "worktree":
+            repo_key = hashlib.sha256(str(repo).casefold().encode("utf-8")).hexdigest()[:16]
+            worktree = Path(tempfile.gettempdir()) / "skill-evolution-worktrees" / repo_key / proposal_id
+            create_worktree(repo, worktree, branch, status.head)
+            created = True
+            content = worktree if relative == "." else worktree.joinpath(*PurePosixPath(relative).parts)
+            worktree_value = str(worktree)
+        else:
+            # The existing checkout is switched to a new branch at the exact baseline.
+            # The contents remain unchanged until the operator edits this branch.
+            create_branch(repo, branch, status.head)
+            created = True
+            content = source
+            worktree_value = None
+        candidate_manifest = file_manifest(content, exclude_runtime_data=True)
+        if candidate_manifest != base_manifest:
+            if _manifests_differ_only_by_line_endings(source, content):
+                raise ValueError(
+                    "Candidate files differ from the source only by line endings (LF/CRLF). "
+                    "Git likely converted line endings during checkout because core.autocrlf is enabled. "
+                    "Add a .gitattributes file containing '* text=auto eol=lf' to the Skill repository, "
+                    "or set 'git config core.autocrlf false' for it, then retry. "
+                    "The candidate worktree and branch were removed."
+                )
+            differing = _differing_manifest_paths(base_manifest, candidate_manifest)
+            detail = ", ".join(differing[:10]) if differing else "see source and candidate manifests"
+            raise ValueError(
+                "Candidate file manifest differs from the source baseline after protected runtime data "
+                "is excluded. Differing paths: " + detail + ". "
+                "The candidate worktree and branch were removed."
+            )
+    except Exception:
+        if created or (worktree is not None and Path(worktree).exists()):
+            _discard_candidate_artifacts(repo, editing_mode, worktree, branch, status.branch)
+        raise
     write_json(folder / "source-inventory.json", source_inventory)
     record = {
         "schema_version": "1.2", "candidate_id": proposal_id,
