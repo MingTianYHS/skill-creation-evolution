@@ -58,17 +58,13 @@ jobs:
           python skills/skill-evolution/scripts/validate_references.py --skill skills/skill-evolution
 
       - name: Install both Skills into a temporary root
-        env:
-          SKILLS_TEST_ROOT: ${{ runner.temp }}/skills
         run: |
-          python skills/skill-creator/scripts/install_skill_creator.py --source skills/skill-creator --skills-root "$SKILLS_TEST_ROOT"
-          python skills/skill-evolution/scripts/install_skill_evolution.py --source skills/skill-evolution --skills-root "$SKILLS_TEST_ROOT"
+          python skills/skill-creator/scripts/install_skill_creator.py --source skills/skill-creator --skills-root "${{ runner.temp }}/skills"
+          python skills/skill-evolution/scripts/install_skill_evolution.py --source skills/skill-evolution --skills-root "${{ runner.temp }}/skills"
 
       - name: Validate installed Skills
-        env:
-          SKILLS_TEST_ROOT: ${{ runner.temp }}/skills
         run: |
-          python skills/skill-evolution/scripts/validate_skill.py --skill "$SKILLS_TEST_ROOT/skill-creator"
-          python skills/skill-evolution/scripts/validate_structure.py --skill "$SKILLS_TEST_ROOT/skill-creator" --distributable
-          python skills/skill-evolution/scripts/validate_skill.py --skill "$SKILLS_TEST_ROOT/skill-evolution"
-          python skills/skill-evolution/scripts/validate_structure.py --skill "$SKILLS_TEST_ROOT/skill-evolution" --distributable
+          python skills/skill-evolution/scripts/validate_skill.py --skill "${{ runner.temp }}/skills/skill-creator"
+          python skills/skill-evolution/scripts/validate_structure.py --skill "${{ runner.temp }}/skills/skill-creator" --distributable
+          python skills/skill-evolution/scripts/validate_skill.py --skill "${{ runner.temp }}/skills/skill-evolution"
+          python skills/skill-evolution/scripts/validate_structure.py --skill "${{ runner.temp }}/skills/skill-evolution" --distributable
