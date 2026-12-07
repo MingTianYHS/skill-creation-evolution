@@ -1,0 +1,2 @@
+# Keep line endings stable: package manifests cover file bytes.
+* text=auto eol=lf

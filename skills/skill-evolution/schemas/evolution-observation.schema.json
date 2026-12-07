@@ -1,0 +1,36 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Skill Evolution Observation",
+  "description": "Privacy-minimized observation metadata. Raw conversations and runtime payloads must remain outside this record.",
+  "type": "object",
+  "required": ["schema_version", "observation_id", "skill_id", "source_type", "capture_mode", "observed_at", "recorded_at", "outcome", "category", "summary", "evidence_completeness", "redacted"],
+  "properties": {
+    "schema_version": {"const": "1.0"},
+    "observation_id": {"type": "string", "minLength": 1},
+    "skill_id": {"type": "string", "minLength": 1},
+    "skill_name": {"type": ["string", "null"]},
+    "version_id": {"type": ["string", "null"]},
+    "baseline_hash": {"type": ["string", "null"], "pattern": "^[a-fA-F0-9]{32,128}$"},
+    "run_id": {"type": ["string", "null"]},
+    "source_type": {"enum": ["user_feedback", "user_supplied_run_evidence", "repository_inspection", "test_evaluation", "human_review", "runtime_integration"]},
+    "capture_mode": {"enum": ["user_provided", "tool_generated", "integration"]},
+    "source_reference": {"type": ["string", "null"], "maxLength": 500},
+    "observed_at": {"type": ["string", "null"], "format": "date-time"},
+    "recorded_at": {"type": "string", "format": "date-time"},
+    "outcome": {"enum": ["success", "partial", "failure", "observation", "unknown"]},
+    "category": {"enum": ["instruction_ambiguity", "missing_context", "tool_failure", "quality_issue", "safety_issue", "trigger_issue", "missing_capability", "workflow_friction", "regression", "false_positive", "false_negative", "other", "unclassified"]},
+    "summary": {"type": "string", "minLength": 1, "maxLength": 500},
+    "expected_behavior": {"type": ["string", "null"], "maxLength": 500},
+    "actual_behavior": {"type": ["string", "null"], "maxLength": 500},
+    "evidence_references": {"type": "array", "items": {"type": "string", "minLength": 1, "maxLength": 500}},
+    "evidence_completeness": {"enum": ["complete", "partial", "insufficient"]},
+    "redacted": {"const": true},
+    "notes": {"type": ["string", "null"], "maxLength": 500}
+  },
+  "allOf": [
+    {"if": {"properties": {"source_type": {"const": "runtime_integration"}}}, "then": {"properties": {"capture_mode": {"const": "integration"}}}},
+    {"if": {"properties": {"source_type": {"enum": ["user_feedback", "user_supplied_run_evidence"]}}}, "then": {"properties": {"capture_mode": {"const": "user_provided"}}}},
+    {"if": {"properties": {"source_type": {"enum": ["repository_inspection", "test_evaluation", "human_review"]}}}, "then": {"properties": {"capture_mode": {"enum": ["tool_generated", "user_provided"]}}}}
+  ],
+  "additionalProperties": false
+}

@@ -1,0 +1,50 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "required": [
+    "schema_version",
+    "skill_id",
+    "name",
+    "source_path",
+    "status",
+    "content_hash"
+  ],
+  "properties": {
+    "schema_version": {
+      "const": "1.0"
+    },
+    "skill_id": {
+      "type": "string"
+    },
+    "name": {
+      "type": "string"
+    },
+    "source_path": {
+      "type": "string"
+    },
+    "status": {
+      "enum": [
+        "discovered",
+        "imported",
+        "managed",
+        "candidate",
+        "evaluated",
+        "approved",
+        "released",
+        "rejected",
+        "failed",
+        "external_change",
+        "archived"
+      ]
+    },
+    "content_hash": {
+      "type": "string"
+    },
+    "current_version_id": {
+      "type": [
+        "string",
+        "null"
+      ]
+    }
+  }
+}

@@ -1,0 +1,38 @@
+# Runtime state created by the Skills
+workspace/
+runtime/
+logs/
+cache/
+tmp/
+temp/
+
+# Python
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.venv/
+venv/
+
+# Credentials and private files
+.env
+.env.*
+!.env.example
+secrets/
+credentials/
+.ssh/
+known_hosts
+authorized_keys
+*.pem
+*.key
+*.p12
+*.pfx
+*.token
+id_rsa
+id_ed25519
+
+# OS/editor
+.DS_Store
+Thumbs.db
+.vscode/

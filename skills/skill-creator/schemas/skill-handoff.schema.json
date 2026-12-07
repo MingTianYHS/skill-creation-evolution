@@ -1,0 +1,39 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Skill Handoff",
+  "description": "Descriptive record emitted after verified initial delivery; grants no access or write permission.",
+  "type": "object",
+  "required": ["schema_version", "handoff_id", "skill_id", "name", "initial_version", "source_scope", "source_path", "baseline_hash", "purpose", "expected_behaviors", "validation_evidence", "known_limitations", "created_at"],
+  "properties": {
+    "schema_version": {"const": "1.0"},
+    "handoff_id": {"type": "string", "minLength": 1},
+    "skill_id": {"type": "string", "minLength": 1},
+    "name": {"type": "string", "minLength": 1},
+    "initial_version": {"type": "string", "minLength": 1},
+    "source_scope": {"enum": ["user", "project", "external"]},
+    "source_path": {"type": "string", "minLength": 1},
+    "repository_url": {"type": ["string", "null"], "format": "uri"},
+    "baseline_commit": {"type": ["string", "null"]},
+    "baseline_hash": {"type": "string", "pattern": "^[a-fA-F0-9]{32,128}$"},
+    "purpose": {"type": "string", "minLength": 1, "maxLength": 1000},
+    "expected_behaviors": {"type": "array", "items": {"type": "string", "minLength": 1, "maxLength": 500}},
+    "validation_evidence": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["test", "outcome", "evidence_class"],
+        "properties": {
+          "test": {"type": "string", "minLength": 1},
+          "outcome": {"enum": ["passed", "failed", "not_run", "not_applicable"]},
+          "evidence_class": {"enum": ["static", "fixture", "human_review", "live_runtime"]},
+          "note": {"type": "string", "maxLength": 500}
+        },
+        "additionalProperties": false
+      }
+    },
+    "known_limitations": {"type": "array", "items": {"type": "string", "maxLength": 500}},
+    "observation_guidance": {"type": "array", "items": {"type": "string", "maxLength": 500}},
+    "created_at": {"type": "string", "format": "date-time"}
+  },
+  "additionalProperties": false
+}

@@ -1,0 +1,26 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Skill Evolution Candidate",
+  "type": "object",
+  "required": ["schema_version", "candidate_id", "proposal_id", "skill_id", "repository_root", "source_scope", "target_relative_path", "base_branch", "base_commit", "base_tree_hash", "candidate_branch", "candidate_worktree", "candidate_content", "candidate_hash", "status", "created_at"],
+  "properties": {
+    "schema_version": {"enum": ["1.0", "1.1"]},
+    "candidate_id": {"type": "string"},
+    "proposal_id": {"type": "string"},
+    "skill_id": {"type": "string"},
+    "repository_root": {"type": "string"},
+    "source_scope": {"enum": ["user", "project"]},
+    "target_relative_path": {"type": "string"},
+    "base_branch": {"type": "string"},
+    "base_commit": {"type": "string", "pattern": "^[a-fA-F0-9]{40,128}$"},
+    "base_tree_hash": {"type": "string", "pattern": "^[a-fA-F0-9]{32,128}$"},
+    "candidate_branch": {"type": "string"},
+    "editing_mode": {"enum": ["worktree", "in_place"]},
+    "candidate_worktree": {"type": ["string", "null"]},
+    "candidate_content": {"type": "string"},
+    "candidate_hash": {"type": "string", "pattern": "^[a-fA-F0-9]{32,128}$"},
+    "status": {"enum": ["prepared", "evaluated", "evaluation_failed", "approved", "released", "rolled_back"]},
+    "created_at": {"type": "string", "format": "date-time"}
+  },
+  "additionalProperties": true
+}

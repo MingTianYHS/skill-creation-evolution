@@ -1,0 +1,25 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Skill Evolution Diagnosis",
+  "type": "object",
+  "required": ["schema_version", "diagnosis_id", "skill_id", "observation_id", "triage_id", "cause", "confidence", "facts", "hypotheses", "reviewed_evidence_references", "recommended_action", "reviewer", "baseline_hash", "proposal_eligible", "eligibility_note", "created_at"],
+  "properties": {
+    "schema_version": {"const": "1.0"},
+    "diagnosis_id": {"type": "string", "minLength": 1},
+    "skill_id": {"type": "string", "minLength": 1},
+    "observation_id": {"type": "string", "minLength": 1},
+    "triage_id": {"type": "string", "minLength": 1},
+    "cause": {"enum": ["skill_design", "user_input", "external_tool", "model_host", "unknown"]},
+    "confidence": {"enum": ["low", "medium", "high"]},
+    "facts": {"type": "array", "minItems": 1, "items": {"type": "string", "minLength": 1}},
+    "hypotheses": {"type": "array", "items": {"type": "string"}},
+    "reviewed_evidence_references": {"type": "array", "minItems": 1, "items": {"type": "string", "minLength": 1}},
+    "recommended_action": {"type": "string", "minLength": 1},
+    "reviewer": {"type": "string", "minLength": 1},
+    "baseline_hash": {"type": ["string", "null"], "pattern": "^[a-fA-F0-9]{32,128}$"},
+    "proposal_eligible": {"type": "boolean"},
+    "eligibility_note": {"type": "string"},
+    "created_at": {"type": "string", "format": "date-time"}
+  },
+  "additionalProperties": false
+}
