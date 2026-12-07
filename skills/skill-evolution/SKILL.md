@@ -50,7 +50,7 @@ No passive DSH runtime telemetry integration has been verified. Use user-reporte
 
 ## Lifecycle
 
-`available outcomes → redacted observations → root-cause triage → layered architecture diagnosis → evidence-backed proposal → baseline verification → Git branch editing (Worktree by default; in-place by explicit choice) → regression evaluation → human approval → Git release → outcome observation → next cycle`
+`available outcomes → redacted observations → root-cause triage → layered architecture diagnosis → evidence-backed proposal → baseline verification → Git branch editing (Worktree by default; in-place by explicit choice) → regression evaluation → human approval → Git release → release verification → outcome observation → next cycle`
 
 The loop may pause when evidence is insufficient, no Skill-level cause is found, or the user does not authorize changes.
 
@@ -72,6 +72,6 @@ Every file must receive one disposition: change, no_change, needs_evidence, out_
 
 ## Current implementation and limits
 
-The repository provides user-initiated intake, evidence triage, human-reviewed diagnosis, bounded proposal drafting, whole-tree inventory, same-repository Git Worktree and opt-in in-place branch candidate preparation, source registry events, regression evidence recording, hash-bound approval, Git-native release, and guarded rollback. These are explicit operations, not passive background monitoring.
+The repository provides user-initiated intake, evidence triage, human-reviewed diagnosis, bounded proposal drafting, whole-tree inventory, same-repository Git Worktree and opt-in in-place branch candidate preparation, source registry events, regression evidence recording, hash-bound approval, Git-native release, release verification, and guarded rollback. These are explicit operations, not passive background monitoring.
 
 Use the scripts and schemas distributed with this Skill. Runtime telemetry is not implemented or verified; human-supplied acceptance/regression evidence is not independently executed by the candidate CLI; and Windows + DSH end-to-end acceptance remains outstanding. Do not claim production readiness.

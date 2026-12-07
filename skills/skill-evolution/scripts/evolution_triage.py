@@ -15,7 +15,7 @@ OBSERVATION_KEYS = {
     "baseline_hash", "run_id", "source_type", "capture_mode", "source_reference",
     "observed_at", "recorded_at", "outcome", "category", "summary",
     "expected_behavior", "actual_behavior", "evidence_references",
-    "evidence_completeness", "redacted", "notes",
+    "evidence_completeness", "redacted", "notes", "verifies_release",
 }
 ENUMS = {
     "source_type": {"user_feedback", "user_supplied_run_evidence", "repository_inspection", "test_evaluation", "human_review", "runtime_integration"},
@@ -74,6 +74,12 @@ def validate_observation(record):
     baseline = record.get("baseline_hash")
     if baseline is not None and (not isinstance(baseline, str) or not re.fullmatch(r"[a-fA-F0-9]{32,128}", baseline)):
         issues.append("invalid baseline_hash")
+    verifies_release = record.get("verifies_release")
+    if verifies_release is not None and (
+        not isinstance(verifies_release, str)
+        or not re.fullmatch(r"REL-[a-f0-9]{12}", verifies_release)
+    ):
+        issues.append("invalid verifies_release")
     for key in ("observed_at", "recorded_at"):
         value = record.get(key)
         if key == "observed_at" and value is None:

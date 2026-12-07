@@ -179,6 +179,28 @@ In Worktree mode, release creates a Git release commit and fast-forwards the ori
 
 After a real use, submit a new Observation with `evolution_intake.py`, linking the released version and run identifier only when known. Triage it and compare the outcome against the proposal's acceptance criteria. Do not claim improvement solely because static tests passed or a release succeeded.
 
+## 10. Verify the release
+
+When an observation is about a specific release, record the release id:
+
+```bash
+python scripts/evolution_intake.py \
+  --report "The totals row now appears in the exported report" \
+  --skill-id example-skill \
+  --verifies-release REL-0123456789ab \
+  --expected "Totals row is present" \
+  --actual "Totals row was present" \
+  --evidence-ref "run:post-release-001"
+```
+
+List released versions that have no matching verification observation:
+
+```bash
+python scripts/evolution_verify.py pending
+```
+
+A release is not closed by static checks or by the release itself. Inspect the verification observation: `outcome: success` means verified, `failure` means a regression, and `partial` / `observation` means still open.
+
 ## Data locations
 
 | Record | Path |

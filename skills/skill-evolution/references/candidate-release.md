@@ -98,6 +98,10 @@ python scripts/evolution_candidate.py rollback --release-id REL-0123456789ab
 
 For Worktree mode, release rechecks repository cleanliness, branch/HEAD, candidate hash, destination, and approval, then promotes through the Git-native release Worktree. For in-place mode, it switches back to the recorded base branch and fast-forwards it to the approved single candidate commit only if the base branch has not moved. Rollback creates a Git revert and refuses unsafe states. Never force-push or force-reset.
 
+## 7. Close the release with a verification observation
+
+A release is not closed when the Git commit lands. After the next real use, record an observation with `--verifies-release REL-...`; `python scripts/evolution_verify.py pending` lists released versions that still lack one. Inspect the verification observation's `outcome` and `actual_behavior`: `success` is verified, `failure` is a regression, and `partial` / `observation` is still open. Static checks and the release itself are not verification.
+
 ## Important limits
 
 - Worktree mode is the default and leaves the active checkout unchanged during editing. In-place mode is supported but opt-in; it requires an explicit acknowledgment and must not be used while a live Agent may read the checked-out Skill.
