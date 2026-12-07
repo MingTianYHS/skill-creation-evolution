@@ -59,4 +59,4 @@ Creator's work is complete after verified delivery and handoff (if requested). A
 
 ## Packaging
 
-Skill Creator is independently specified but its standalone artifact builder and installer are implemented in the repository's distribution tooling. Do not claim an installable Creator artifact until the corresponding package build and installation checks pass.
+Skill Creator ships as a self-contained source directory with its installer and the shared validators. Direct installation from the source directory is the supported distribution path in this repository; no ZIP builder is included. Do not claim a packaged artifact that was not built and verified.

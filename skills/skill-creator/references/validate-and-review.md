@@ -1,10 +1,14 @@
 # Validate and review a new Skill
 
-Run the shared validators against the candidate:
-- metadata validation
-- structure validation
-- local-reference validation
-- script syntax and unit tests where applicable
+Run the bundled validators against the candidate:
+
+```bash
+python scripts/validate_skill.py --skill <candidate>
+python scripts/validate_structure.py --skill <candidate> --distributable
+python scripts/validate_references.py --skill <candidate>
+```
+
+Reference validation covers Markdown links and backticked support paths under `references/`, `scripts/`, and `schemas/`. Script syntax and unit tests still need to be run separately where applicable.
 
 Evaluate separately:
 - trigger precision with positive, negative, and boundary prompts

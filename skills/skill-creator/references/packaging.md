@@ -1,6 +1,6 @@
-# Skill Creator source, package, and install
+# Skill Creator source and install
 
-The canonical, self-contained Skill Creator source directory is `skills/skill-creator/`. It includes the entrypoint, references, Handoff schema, and installer. GitHub users can browse or clone that directory without running a build first.
+The canonical, self-contained Skill Creator source directory is `skills/skill-creator/`. It includes the entrypoint, references, Handoff schema, shared validators, and installer. GitHub users can browse or clone that directory without running a build first.
 
 ## Direct install from a repository checkout
 
@@ -10,14 +10,8 @@ python skills/skill-creator/scripts/install_skill_creator.py --source skills/ski
 
 The default destination is `~/.agents/skills/skill-creator`; use `--skills-root` to select another Skills root. The installer hashes and validates every source file, rejects symlinks, writes an installed manifest, verifies the copy, and refuses to overwrite an existing installation.
 
-## Optional ZIP distribution
+## Packaging scope
 
-Run from the repository root:
-
-```bash
-python scripts/package_skill_creator.py
-```
-
-This copies the canonical source unchanged, adds a SHA-256 manifest, and creates `dist/skill-creator/` plus `dist/skill-creator.zip`. The builder does not inject files from other source directories. ZIP is a convenience, not a prerequisite for using the canonical source.
+This distribution repository provides direct installation from the canonical source only. A ZIP or package builder is not included here. Do not claim a built artifact that was not produced and verified from this source.
 
 Creator is a finite creation process. Installing it does not install Skill Evolution or create a shared Workspace.
