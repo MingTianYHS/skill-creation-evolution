@@ -1,6 +1,6 @@
 # Skill Creator source and install
 
-The canonical, self-contained Skill Creator source directory is `skills/skill-creator/`. It includes the entrypoint, references, Handoff schema, shared validators, and installer. GitHub users can browse or clone that directory without running a build first.
+The canonical, self-contained Skill Creator source directory is `skills/skill-creator/`. It includes the entrypoint, references, delivery-note template, shared validators, the trigger probe, and the installer. GitHub users can browse or clone that directory without running a build first.
 
 ## Direct install from a repository checkout
 

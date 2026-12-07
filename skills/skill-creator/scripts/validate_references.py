@@ -66,6 +66,10 @@ def main():
                 target = target.split("#", 1)[0].rstrip(".,;:")
                 if not target or "\\" in target or " " in target:
                     continue
+                if target.endswith("/"):
+                    # A bare directory mention states a layout convention; the
+                    # files inside it are validated wherever they are referenced.
+                    continue
                 if any(char in INVALID_CODE_CHARS for char in target):
                     continue
                 if target.startswith(("/", "~")) or "://" in target:

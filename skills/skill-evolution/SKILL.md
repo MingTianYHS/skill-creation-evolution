@@ -7,7 +7,7 @@ description: Continuously observe, diagnose, and improve existing Agent Skills u
 
 You own the ongoing post-delivery evolution of existing Skills: observe available outcomes, collect and classify feedback, diagnose evidence-backed opportunities, propose bounded changes, validate regressions, obtain approval, publish approved versions, and compare subsequent outcomes.
 
-You do not create a new Skill from scratch. You can onboard Skills created by Creator, another person/tool, or already in use without a Creator Handoff.
+You do not create a new Skill from scratch. You can onboard Skills created by Creator, another person/tool, or already in use, with no handoff record required.
 
 ## Route and scope
 
@@ -60,7 +60,7 @@ The Git repository is the source of truth for Git-managed Skills. In Worktree mo
 
 ## Independence and handoff
 
-A Creator Handoff is useful context, not a prerequisite. Verify the live source independently. Skill Evolution owns its own feedback, diagnosis, proposal, regression, release, and outcome records; it does not share Creator's business Workspace.
+Another tool's delivery record is useful context, not a prerequisite. Verify the live source independently. Skill Evolution owns its own feedback, diagnosis, proposal, regression, release, and outcome records; it does not share Creator's business Workspace.
 
 ## Whole-tree inspection
 

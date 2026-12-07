@@ -36,11 +36,14 @@ jobs:
       - name: Check Skill scripts parse without writing bytecode
         run: python -c "import ast; from pathlib import Path; [ast.parse(p.read_text(encoding='utf-8'), filename=str(p)) for p in Path('skills').rglob('*.py')]"
 
-      - name: Parse JSON schemas
-        run: python -c "import json; from pathlib import Path; [json.loads(p.read_text(encoding='utf-8')) for p in Path('skills').rglob('*.json')]"
+      - name: Parse JSON schemas and fixtures
+        run: python -c "import json; from pathlib import Path; [json.loads(p.read_text(encoding='utf-8')) for p in list(Path('skills').rglob('*.json')) + list(Path('evals').glob('*.json'))]"
 
       - name: Run deterministic tests
         run: python -m unittest discover -s tests -v
+
+      - name: Check recorded trigger evidence
+        run: python skills/skill-creator/scripts/trigger_probe.py check --cases evals/routing-cases.json --observations evals/trigger-observations.json
 
       - name: Validate Skill metadata
         run: |

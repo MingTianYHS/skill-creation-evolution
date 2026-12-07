@@ -37,7 +37,7 @@
   {
     "id": "R-006",
     "intent": "evolve",
-    "prompt": "The skill-evolution flow asks for too much evidence; improve it",
+    "prompt": "The skill maintenance workflow asks for too much evidence; make it lighter",
     "expected_skill": "skill-evolution",
     "rationale": "Existing Skill maintenance, including the meta-Skills themselves."
   },
