@@ -25,7 +25,8 @@
     "evidence_references": {"type": "array", "items": {"type": "string", "minLength": 1, "maxLength": 500}},
     "evidence_completeness": {"enum": ["complete", "partial", "insufficient"]},
     "redacted": {"const": true},
-    "notes": {"type": ["string", "null"], "maxLength": 500}
+    "notes": {"type": ["string", "null"], "maxLength": 500},
+    "verifies_release": {"type": ["string", "null"], "pattern": "^REL-[a-f0-9]{12}$"}
   },
   "allOf": [
     {"if": {"properties": {"source_type": {"const": "runtime_integration"}}}, "then": {"properties": {"capture_mode": {"const": "integration"}}}},

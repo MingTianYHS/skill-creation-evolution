@@ -75,6 +75,12 @@ def validate_observation(record):
         raise ValueError("Missing required observation fields: " + ", ".join(missing))
     if record["schema_version"] != "1.0" or record["redacted"] is not True:
         raise ValueError("Unsupported schema version or redaction flag")
+    verifies_release = record.get("verifies_release")
+    if verifies_release is not None and (
+        not isinstance(verifies_release, str)
+        or not re.fullmatch(r"REL-[a-f0-9]{12}", verifies_release)
+    ):
+        raise ValueError("Invalid verifies_release")
     enums = {
         "source_type": {"user_feedback", "user_supplied_run_evidence", "repository_inspection", "test_evaluation", "human_review", "runtime_integration"},
         "capture_mode": {"user_provided", "tool_generated", "integration"},
@@ -155,7 +161,7 @@ def inspect_skill(skill_path, repo_root):
 
 def build_observation(report, *, skill_id=None, skill_path=None, expected=None, actual=None,
                       evidence_refs=None, observed_at=None, version_id=None, run_id=None,
-                      repo_root=ROOT):
+                      verifies_release=None, repo_root=ROOT):
     if not report or not report.strip():
         raise ValueError("A non-empty user report is required")
     report = redact_text(report.strip())
@@ -209,6 +215,8 @@ def build_observation(report, *, skill_id=None, skill_path=None, expected=None, 
         "redacted": True,
         "notes": notes,
     }
+    if verifies_release:
+        record["verifies_release"] = verifies_release
     return validate_observation(record)
 
 
@@ -224,6 +232,7 @@ def main(argv=None):
     parser.add_argument("--observed-at")
     parser.add_argument("--version-id")
     parser.add_argument("--run-id")
+    parser.add_argument("--verifies-release", help="Optional release id (REL-...) that this real-use observation verifies")
     parser.add_argument("--output-root", default=str(ROOT / "workspace" / "evolution" / "observations"))
     args = parser.parse_args(argv)
     report = args.report
@@ -234,6 +243,7 @@ def main(argv=None):
             report or "", skill_id=args.skill_id, skill_path=args.skill_path,
             expected=args.expected, actual=args.actual, evidence_refs=args.evidence_ref,
             observed_at=args.observed_at, version_id=args.version_id, run_id=args.run_id,
+            verifies_release=args.verifies_release,
             repo_root=Path(args.allowed_root).expanduser().resolve(strict=True) if args.allowed_root else ROOT,
         )
         output_root = Path(args.output_root).expanduser()

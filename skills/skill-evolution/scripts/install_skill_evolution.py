@@ -18,7 +18,7 @@ def _ignore_runtime_artifacts(directory,names):
     return [name for name in names if name in RUNTIME_DIRS or name.endswith((".pyc",".pyo"))]
 
 REQUIRED_SCRIPTS=("evolution_intake.py","evolution_triage.py","evolution_diagnose.py","evolution_proposal.py",
-"evolution_candidate.py","evolution_inventory.py","install_skill_evolution.py","migrate_evolution_workspace.py","common.py","git_ops.py",
+"evolution_candidate.py","evolution_inventory.py","evolution_verify.py","install_skill_evolution.py","migrate_evolution_workspace.py","common.py","git_ops.py",
 "git_release.py","validate_skill.py","validate_structure.py","validate_references.py")
 
 SENSITIVE_DIRS={"secrets","credentials",".ssh"}
