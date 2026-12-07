@@ -71,6 +71,7 @@ def pending_releases(releases, observations):
 
 def main(argv=None):
     parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("command", nargs="?", default="pending", choices=["pending"], help="Query to run (default: pending)")
     parser.add_argument("--workspace", default=str(DEFAULT_WORKSPACE))
     parser.add_argument("--json", action="store_true", help="Print the pending list as JSON")
     args = parser.parse_args(argv)

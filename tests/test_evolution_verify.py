@@ -1,6 +1,10 @@
 """Regression tests for release verification records and the pending query."""
 
+import contextlib
+import io
+import json
 import sys
+import tempfile
 import unittest
 from pathlib import Path
 
@@ -55,6 +59,28 @@ class ReleaseVerificationTests(unittest.TestCase):
                 run_id="run-001",
                 verifies_release="REL-not-a-release",
             )
+
+    def test_cli_accepts_pending_command(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            workspace = Path(tmp)
+            (workspace / "releases").mkdir()
+            (workspace / "observations").mkdir()
+            (workspace / "releases" / "release.json").write_text(
+                json.dumps(
+                    {
+                        "release_id": "REL-aaaaaaaaaaaa",
+                        "skill_id": "demo",
+                        "status": "released",
+                        "released_at": "2026-12-01T00:00:00Z",
+                    }
+                ),
+                encoding="utf-8",
+            )
+            buffer = io.StringIO()
+            with contextlib.redirect_stdout(buffer):
+                code = evolution_verify.main(["pending", "--workspace", tmp])
+            self.assertEqual(code, 0)
+            self.assertIn("Pending release verification: 1", buffer.getvalue())
 
 
 if __name__ == "__main__":
