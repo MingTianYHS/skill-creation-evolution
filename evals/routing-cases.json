@@ -1,0 +1,86 @@
+[
+  {
+    "id": "R-001",
+    "intent": "create",
+    "prompt": "帮我把这套每周复盘流程做成一个 Skill",
+    "expected_skill": "skill-creator",
+    "rationale": "A new reusable workflow is being turned into a Skill."
+  },
+  {
+    "id": "R-002",
+    "intent": "create",
+    "prompt": "Create a new Agent Skill for meeting notes",
+    "expected_skill": "skill-creator",
+    "rationale": "New Skill creation from a repeatable task."
+  },
+  {
+    "id": "R-003",
+    "intent": "create",
+    "prompt": "把这个提示词整理成可复用的技能",
+    "expected_skill": "skill-creator",
+    "rationale": "The user wants a reusable Skill package, not a one-off prompt."
+  },
+  {
+    "id": "R-004",
+    "intent": "create",
+    "prompt": "I want to turn this checklist into a skill",
+    "expected_skill": "skill-creator",
+    "rationale": "Finite creation mission; the source is a repeatable checklist."
+  },
+  {
+    "id": "R-005",
+    "intent": "evolve",
+    "prompt": "zhishi-yuzhou 的沉淀输出太卡片化了，帮我改这个技能",
+    "expected_skill": "skill-evolution",
+    "rationale": "An existing Skill is being changed from user feedback."
+  },
+  {
+    "id": "R-006",
+    "intent": "evolve",
+    "prompt": "The skill-evolution flow asks for too much evidence; improve it",
+    "expected_skill": "skill-evolution",
+    "rationale": "Existing Skill maintenance, including the meta-Skills themselves."
+  },
+  {
+    "id": "R-007",
+    "intent": "evolve",
+    "prompt": "Review this existing Skill's trigger description and fix the misroutes",
+    "expected_skill": "skill-evolution",
+    "rationale": "Diagnosis and correction of an existing Skill's trigger layer."
+  },
+  {
+    "id": "R-008",
+    "intent": "other",
+    "prompt": "帮我查一下最新的 Agent Skills 规范",
+    "expected_skill": "research",
+    "rationale": "Current external information lookup, not a Skill change."
+  },
+  {
+    "id": "R-009",
+    "intent": "other",
+    "prompt": "给这个项目写 README",
+    "expected_skill": "project-docs",
+    "rationale": "Project documentation belongs to the project-docs Skill."
+  },
+  {
+    "id": "R-010",
+    "intent": "other",
+    "prompt": "把这段内容收进知识宇宙",
+    "expected_skill": "zhishi-yuzhou",
+    "rationale": "Knowledge-base ingestion, not a meta-Skill task."
+  },
+  {
+    "id": "R-011",
+    "intent": "boundary",
+    "prompt": "改一下 skill-creator 自己的描述",
+    "expected_skill": "skill-evolution",
+    "rationale": "Editing an existing meta-Skill is evolution, not creation."
+  },
+  {
+    "id": "R-012",
+    "intent": "boundary",
+    "prompt": "新建一个专门写可读沉淀的 Skill",
+    "expected_skill": "skill-creator",
+    "rationale": "A new Skill for a new mission belongs to Creator, even though the topic resembles an existing Skill."
+  }
+]

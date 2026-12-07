@@ -76,7 +76,7 @@ def verify_package(source):
             raise ValueError("Missing, unsafe, or hash-mismatched Skill file: "+rel)
         expected[Path(rel).as_posix()]=True
     actual={p.relative_to(root).as_posix() for p in _package_files(root)}
-    required=["SKILL.md","references/skill-architecture-standard.md","schemas/skill-handoff.schema.json","scripts/common.py","scripts/install_skill_creator.py","scripts/validate_handoff.py","scripts/validate_references.py","scripts/validate_skill.py","scripts/validate_structure.py"]
+    required=["SKILL.md","references/skill-architecture-standard.md","schemas/skill-handoff.schema.json","scripts/common.py","scripts/install_skill_creator.py","scripts/validate_handoff.py","scripts/validate_references.py","scripts/validate_skill.py","scripts/validate_structure.py","templates/delivery-note.md"]
     missing_from_manifest=sorted(actual-set(expected))
     missing_from_disk=sorted(set(expected)-actual)
     missing_required=[x for x in required if not (root/x).is_file()]

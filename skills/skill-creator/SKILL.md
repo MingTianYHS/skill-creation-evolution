@@ -1,6 +1,6 @@
 ---
 name: skill-creator
-description: Create and deliver new Agent Skills from reusable user needs. Use when discovering a repeatable task, designing a new Skill, or creating a distinct Skill using an existing Skill only as a read-only reference.
+description: Create and deliver new Agent Skills from reusable user needs. Use when discovering a repeatable task, designing a new Skill, or creating a distinct Skill using an existing Skill only as a read-only reference. Do not use for improving an existing Skill (use skill-evolution) or one-off output fixes.
 ---
 
 # Skill Creator
@@ -33,7 +33,7 @@ If the user asks to diagnose or improve an existing Skill, route that ongoing ma
 6. Separate semantic judgment from deterministic scripts and external tool operations.
 7. Keep essential mission, activation, critical decisions, and safety boundaries in `SKILL.md`; progressively load detailed references.
 8. Keep standalone runtime dependencies inside the Skill directory; do not assume sibling or repository-root files are installed.
-9. Validate positive, negative, and boundary triggers and representative behavior.
+9. Validate at the gate tier recorded in the architecture decision (A/B/C per `references/validate-and-review.md`). Tier A: three bundled validators, the exact description, one should-trigger and one near-miss should-not-trigger prompt, and one smoke case or an explicit `not_run` reason. Tier B adds executed script/behavior cases with criteria stated before the run. Tier C adds a no-Skill or previous-version baseline. Declare the tier and its reason; never report an unrun check as passed.
 10. Report L1 static, L2 deterministic, L3 Agent-behavior, and L4 live-host evidence separately. Do not claim lower-level checks prove higher-level behavior.
 11. Never self-approve or auto-publish; approval binds the exact candidate manifest/hash and destination. Draft only in a new isolated staging directory, never in the final destination before approval; never overwrite an existing Skill.
 12. Do not store secrets, credentials, or full private conversations.
