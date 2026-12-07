@@ -1,0 +1,74 @@
+name: CI
+
+on:
+  push:
+    branches: ["main"]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  validate:
+    name: Validate Skills (Python ${{ matrix.python-version }} / ${{ matrix.os }})
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 10
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+        python-version: ["3.10", "3.12"]
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Set up Python ${{ matrix.python-version }}
+        uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python-version }}
+
+      - name: Check Skill scripts parse without writing bytecode
+        run: python -c "import ast; from pathlib import Path; [ast.parse(p.read_text(encoding='utf-8'), filename=str(p)) for p in Path('skills').rglob('*.py')]"
+
+      - name: Parse JSON schemas
+        run: python -c "import json; from pathlib import Path; [json.loads(p.read_text(encoding='utf-8')) for p in Path('skills').rglob('*.json')]"
+
+      - name: Run deterministic tests
+        run: python -m unittest discover -s tests -v
+
+      - name: Validate Skill metadata
+        run: |
+          python skills/skill-evolution/scripts/validate_skill.py --skill skills/skill-creator
+          python skills/skill-evolution/scripts/validate_skill.py --skill skills/skill-evolution
+
+      - name: Validate Skill structure
+        run: |
+          python skills/skill-evolution/scripts/validate_structure.py --skill skills/skill-creator --distributable
+          python skills/skill-evolution/scripts/validate_structure.py --skill skills/skill-evolution --distributable
+
+      - name: Validate local references
+        run: |
+          python skills/skill-evolution/scripts/validate_references.py --skill skills/skill-creator
+          python skills/skill-evolution/scripts/validate_references.py --skill skills/skill-evolution
+
+      - name: Install both Skills into a temporary root
+        env:
+          SKILLS_TEST_ROOT: ${{ runner.temp }}/skills
+        run: |
+          python skills/skill-creator/scripts/install_skill_creator.py --source skills/skill-creator --skills-root "$SKILLS_TEST_ROOT"
+          python skills/skill-evolution/scripts/install_skill_evolution.py --source skills/skill-evolution --skills-root "$SKILLS_TEST_ROOT"
+
+      - name: Validate installed Skills
+        env:
+          SKILLS_TEST_ROOT: ${{ runner.temp }}/skills
+        run: |
+          python skills/skill-evolution/scripts/validate_skill.py --skill "$SKILLS_TEST_ROOT/skill-creator"
+          python skills/skill-evolution/scripts/validate_structure.py --skill "$SKILLS_TEST_ROOT/skill-creator" --distributable
+          python skills/skill-evolution/scripts/validate_skill.py --skill "$SKILLS_TEST_ROOT/skill-evolution"
+          python skills/skill-evolution/scripts/validate_structure.py --skill "$SKILLS_TEST_ROOT/skill-evolution" --distributable

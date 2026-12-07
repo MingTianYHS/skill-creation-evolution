@@ -1,5 +1,7 @@
 # Skill Creation & Evolution
 
+[![CI](https://github.com/MingTianYHS/skill-creation-evolution/actions/workflows/ci.yml/badge.svg)](https://github.com/MingTianYHS/skill-creation-evolution/actions/workflows/ci.yml)
+
 Two independently installable Agent Skills for DSH (DeepSeek Harness):
 
 - **Skill Creator** — a finite creation mission: discover a reusable need, design the Skill, validate it, obtain approval, publish the initial version, and optionally emit a Skill Handoff.
@@ -13,6 +15,7 @@ These sources are extracted from the [Skill Factory](https://github.com/MingTian
 
 ```text
 .
+├── .github/workflows/ci.yml
 ├── skills/
 │   ├── skill-creator/
 │   │   ├── SKILL.md
@@ -25,6 +28,7 @@ These sources are extracted from the [Skill Factory](https://github.com/MingTian
 │       ├── references/
 │       ├── schemas/
 │       └── scripts/
+├── tests/test_handoff_validator.py
 ├── .gitattributes
 ├── .gitignore
 └── README.md
@@ -94,6 +98,14 @@ python skills/skill-evolution/scripts/validate_references.py --skill skills/skil
 ```
 
 These checks are static and deterministic. They do not prove live DSH trigger selection, Agent behavior, or end-to-end installation on a real host.
+
+## Tests
+
+```bash
+python -m unittest discover -s tests -v
+```
+
+The GitHub Actions workflow runs the tests, validators, and schema parsing on Windows and Linux with Python 3.10 and 3.12. It also installs both Skills into a temporary root and validates the installed copies.
 
 ## Security and boundaries
 
