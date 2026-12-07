@@ -1,4 +1,8 @@
-"""Shape and coverage checks for the human-run routing cases."""
+"""Shape and coverage checks for the routing probes in `evals/routing-cases.json`.
+
+These checks do not run a host. The recorded host run lives in
+`evals/trigger-observations.json` and is verified by `trigger_probe.py check`.
+"""
 
 import json
 import unittest

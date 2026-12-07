@@ -1,0 +1,199 @@
+{
+  "schema_version": "1.0",
+  "generated_at": "2026-12-07T08:25:12+00:00",
+  "host": {
+    "kind": "dsh-headless",
+    "version": "0.2.3-alpha.2",
+    "launcher": "desktop launcher (C:\\RuanJian\\DeepSeek\\resources\\app.asar\\dsh\\node_modules\\@deepseek-ai\\dsh\\lib\\bin.js)",
+    "catalog": "real",
+    "catalog_path": "C:\\Users\\Daybreak\\.agents",
+    "expected_skill_sha256": {
+      "project-docs": "51148e54080d510540f89031cc06850aee657ba8b14a3f731dd2c822aa756ab5",
+      "research": "9c74983748138c130f1a7a2da43e18518cb4163000265cc7e469233eb0692ca3",
+      "skill-creator": "b890193e312acbf717d5a91d6d968b9987aa6d5c169f0e32cf1757075f5de257",
+      "skill-evolution": "ff4c8c2e24773eac8acc3656a06c983fd03749668b642032d0abe6e28a6efca6",
+      "zhishi-yuzhou": "0fbb596c0b483b438b59a1c3a0a2717b65a62b3e0b3edf9b39c618ec273858e1"
+    },
+    "settings_sha256": "054e16587fb83c31a40c37790f0d5d8fd6dc5ec85ec80028e1e5f9a4e0d4faa9"
+  },
+  "prompt_set": {
+    "path": "evals\\routing-cases.json",
+    "sha256": "6d8f571157294c449fadc0331c4bd8582b7aa77eec1744da5cb3b53225120e43"
+  },
+  "observations": [
+    {
+      "id": "R-001",
+      "observed_skill": "skill-creator",
+      "evidence": "skill:skill-creator",
+      "evidence_class": "live_runtime",
+      "context": "fresh",
+      "runs": 2,
+      "completed_runs": 2,
+      "trigger_rate": 1.0,
+      "status": "completed",
+      "tool_calls": [
+        "pwsh"
+      ],
+      "duration_s": 19.4,
+      "errors": []
+    },
+    {
+      "id": "R-002",
+      "observed_skill": "skill-creator",
+      "evidence": "skill:skill-creator",
+      "evidence_class": "live_runtime",
+      "context": "fresh",
+      "runs": 2,
+      "completed_runs": 2,
+      "trigger_rate": 1.0,
+      "status": "completed",
+      "tool_calls": [],
+      "duration_s": 16.3,
+      "errors": []
+    },
+    {
+      "id": "R-003",
+      "observed_skill": "skill-creator",
+      "evidence": "skill:skill-creator",
+      "evidence_class": "live_runtime",
+      "context": "fresh",
+      "runs": 2,
+      "completed_runs": 2,
+      "trigger_rate": 1.0,
+      "status": "completed",
+      "tool_calls": [
+        "pwsh"
+      ],
+      "duration_s": 67.7,
+      "errors": []
+    },
+    {
+      "id": "R-004",
+      "observed_skill": "skill-creator",
+      "evidence": "skill:skill-creator",
+      "evidence_class": "live_runtime",
+      "context": "fresh",
+      "runs": 2,
+      "completed_runs": 2,
+      "trigger_rate": 1.0,
+      "status": "completed",
+      "tool_calls": [
+        "pwsh"
+      ],
+      "duration_s": 149.7,
+      "errors": []
+    },
+    {
+      "id": "R-005",
+      "observed_skill": "skill-evolution",
+      "evidence": "skill:skill-evolution",
+      "evidence_class": "live_runtime",
+      "context": "fresh",
+      "runs": 2,
+      "completed_runs": 2,
+      "trigger_rate": 1.0,
+      "status": "completed",
+      "tool_calls": [],
+      "duration_s": 15.3,
+      "errors": []
+    },
+    {
+      "id": "R-006",
+      "observed_skill": "skill-evolution",
+      "evidence": "skill:skill-evolution",
+      "evidence_class": "live_runtime",
+      "context": "fresh",
+      "runs": 2,
+      "completed_runs": 2,
+      "trigger_rate": 1.0,
+      "status": "completed",
+      "tool_calls": [],
+      "duration_s": 17.0,
+      "errors": []
+    },
+    {
+      "id": "R-007",
+      "observed_skill": "skill-evolution",
+      "evidence": "skill:skill-evolution",
+      "evidence_class": "live_runtime",
+      "context": "fresh",
+      "runs": 2,
+      "completed_runs": 2,
+      "trigger_rate": 1.0,
+      "status": "completed",
+      "tool_calls": [],
+      "duration_s": 14.6,
+      "errors": []
+    },
+    {
+      "id": "R-008",
+      "observed_skill": "research",
+      "evidence": "skill:research",
+      "evidence_class": "live_runtime",
+      "context": "fresh",
+      "runs": 2,
+      "completed_runs": 2,
+      "trigger_rate": 1.0,
+      "status": "completed",
+      "tool_calls": [],
+      "duration_s": 73.4,
+      "errors": []
+    },
+    {
+      "id": "R-009",
+      "observed_skill": "project-docs",
+      "evidence": "skill:project-docs",
+      "evidence_class": "live_runtime",
+      "context": "fresh",
+      "runs": 2,
+      "completed_runs": 2,
+      "trigger_rate": 1.0,
+      "status": "completed",
+      "tool_calls": [],
+      "duration_s": 96.9,
+      "errors": []
+    },
+    {
+      "id": "R-010",
+      "observed_skill": "zhishi-yuzhou",
+      "evidence": "skill:zhishi-yuzhou",
+      "evidence_class": "live_runtime",
+      "context": "fresh",
+      "runs": 2,
+      "completed_runs": 2,
+      "trigger_rate": 1.0,
+      "status": "completed",
+      "tool_calls": [],
+      "duration_s": 90.7,
+      "errors": []
+    },
+    {
+      "id": "R-011",
+      "observed_skill": "skill-evolution",
+      "evidence": "skill:skill-evolution",
+      "evidence_class": "live_runtime",
+      "context": "fresh",
+      "runs": 2,
+      "completed_runs": 2,
+      "trigger_rate": 1.0,
+      "status": "completed",
+      "tool_calls": [],
+      "duration_s": 59.8,
+      "errors": []
+    },
+    {
+      "id": "R-012",
+      "observed_skill": "skill-creator",
+      "evidence": "skill:skill-creator",
+      "evidence_class": "live_runtime",
+      "context": "fresh",
+      "runs": 2,
+      "completed_runs": 2,
+      "trigger_rate": 1.0,
+      "status": "completed",
+      "tool_calls": [],
+      "duration_s": 14.7,
+      "errors": []
+    }
+  ]
+}

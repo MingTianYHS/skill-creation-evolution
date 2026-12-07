@@ -88,12 +88,12 @@ class InstallerTests(unittest.TestCase):
             with self.assertRaisesRegex(ValueError, "hash-mismatched"):
                 creator_installer.verify_package(root / "skill-creator")
 
-    def test_creator_installer_requires_handoff_validator(self):
+    def test_creator_installer_requires_trigger_probe(self):
         with tempfile.TemporaryDirectory() as tmp:
             source = Path(tmp) / "skill-creator"
             shutil.copytree(CREATOR, source)
-            (source / "scripts" / "validate_handoff.py").unlink()
-            with self.assertRaisesRegex(ValueError, "validate_handoff.py"):
+            (source / "scripts" / "trigger_probe.py").unlink()
+            with self.assertRaisesRegex(ValueError, "trigger_probe.py"):
                 creator_installer.verify_package(source)
 
     def test_evolution_installer_requires_inventory_engine(self):

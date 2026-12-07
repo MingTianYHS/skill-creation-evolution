@@ -1,7 +1,8 @@
 #!/usr/bin/env python3
 """Structural and heuristic static checks. Does not execute Skill scripts."""
-import argparse,json,re
+import argparse,json,re,sys
 from pathlib import Path
+sys.dont_write_bytecode=True  # keep the installed package free of __pycache__
 from common import parse_frontmatter
 RISK=[("shell execution",r"\bos\.system\b|\bsubprocess\b"),("network access",r"\brequests(?:\.\w+)?\b|\burllib\.(?:request|robotparser)\b|\burllib3\b|\bcurl\b|\bwget\b"),("dynamic execution",r"\beval\s*\(|\bexec\s*\(")]
 def main():

@@ -12,9 +12,15 @@
 
 ## Trigger check
 
-- Should trigger: <1–3 realistic prompts>
-- Near miss (should not trigger): <1 realistic prompt that shares keywords but needs another skill or no skill>
-- Live activation checked: <yes/no — if no, write not_run and why>
+- Host: <host kind and version, or "none — not_run">
+- Probes: <path to trigger-probes.json>
+- Observations: <path> — generated <timestamp>
+
+| Probe | Expected | Observed | Evidence class | Result |
+|---|---|---|---|---|
+| <id> | <skill or none> | <skill, none, or not observed> | live_runtime / human_review / not_run | pass / mismatch / not_run |
+
+Copy the table `scripts/trigger_probe.py check` prints. Any `not_run` row needs its reason under **Not run**.
 
 ## Cases
 

@@ -4,10 +4,10 @@
 
 Two independently installable Agent Skills for DSH (DeepSeek Harness):
 
-- **Skill Creator** — a finite creation mission: discover a reusable need, design the Skill, validate it, obtain approval, publish the initial version, and optionally emit a Skill Handoff.
+- **Skill Creator** — a finite creation mission: discover a reusable need, design the Skill, validate it, obtain approval, publish the initial version, and verify delivery.
 - **Skill Evolution** — an ongoing maintenance mission: observe available evidence, triage it, diagnose, propose bounded changes, validate regressions, obtain approval, and release through Git.
 
-Both Skills are self-contained. Each has its own `SKILL.md`, references, schemas, and scripts; they share no business workspace and do not require each other at runtime.
+Both Skills are self-contained. Each has its own `SKILL.md`, references, and scripts; they share no business workspace and do not require each other at runtime.
 
 These sources are extracted from the [Skill Factory](https://github.com/MingTianYHS/skill-factory) project. The Factory root package (discovery, import, release governance, self-maintenance), its test suite, and CI remain in that repository.
 
@@ -18,20 +18,23 @@ These sources are extracted from the [Skill Factory](https://github.com/MingTian
 ├── .github/
 │   ├── dependabot.yml
 │   └── workflows/ci.yml
-├── evals/routing-cases.json
+├── evals/
+│   ├── README.md
+│   ├── routing-cases.json
+│   └── trigger-observations.json
 ├── skills/
 │   ├── skill-creator/
 │   │   ├── SKILL.md
 │   │   ├── references/
-│   │   ├── schemas/
-│   │   └── scripts/
+│   │   ├── scripts/
+│   │   └── templates/
 │   └── skill-evolution/
 │       ├── SKILL.md
 │       ├── USER_GUIDE.md
 │       ├── references/
 │       ├── schemas/
 │       └── scripts/
-├── tests/test_handoff_validator.py
+├── tests/
 ├── .gitattributes
 ├── .gitignore
 ├── LICENSE
@@ -66,15 +69,17 @@ To upgrade later, install to a new root or remove the old directory after backin
 
 ## Skill Creator
 
-Use it when the task is to create a new, reusable Skill. The workflow covers need discovery, architecture decision, isolated drafting, layered validation, human approval, initial release, and an optional Handoff record.
+Use it when the task is to create a new, reusable Skill. The workflow covers need discovery, architecture decision, isolated drafting, layered validation, human approval, initial release, and delivery verification.
 
-Validate a Handoff JSON file against the bundled schema:
+Test the trigger description of a draft or installed Skill on a real host:
 
 ```bash
-python skills/skill-creator/scripts/validate_handoff.py --handoff path/to/handoff.json
+python skills/skill-creator/scripts/trigger_probe.py init --skill <name> --out probes.json
+python skills/skill-creator/scripts/trigger_probe.py run --cases probes.json --catalog candidate --skill-path <candidate>
+python skills/skill-creator/scripts/trigger_probe.py check --cases probes.json --observations trigger-observations.json --strict
 ```
 
-The validator loads `skills/skill-creator/schemas/skill-handoff.schema.json`. It checks the supported schema subset and fails closed on unknown keywords. It does not grant permissions or prove that a delivered Skill still matches its recorded baseline.
+`run` drives a headless DSH session with an isolated home and catalog and records which Skill the host actually loaded. It exits 3 when no supported host is present, so the check is reported as `not_run` instead of passed. `check` rejects an observation that claims a live run without a fresh context and a recorded trace, and prints the evidence table for the delivery note. [`evals/README.md`](evals/README.md) documents the routing cases and how the committed evidence was produced.
 
 ## Skill Evolution
 
@@ -102,7 +107,7 @@ python skills/skill-evolution/scripts/validate_structure.py --skill skills/skill
 python skills/skill-evolution/scripts/validate_references.py --skill skills/skill-evolution
 ```
 
-Reference validation covers Markdown links and backticked support paths under `references/`, `scripts/`, and `schemas/`. These checks are static and deterministic. They do not prove live DSH trigger selection, Agent behavior, or end-to-end installation on a real host.
+Reference validation covers Markdown links and backticked support paths under `references/`, `scripts/`, and `schemas/`. These checks are static and deterministic. They do not prove live DSH trigger selection, Agent behavior, or end-to-end installation on a real host; trigger selection is covered separately by `skills/skill-creator/scripts/trigger_probe.py` and the recorded evidence under `evals/`.
 
 ## Tests
 
@@ -110,7 +115,7 @@ Reference validation covers Markdown links and backticked support paths under `r
 python -m unittest discover -s tests -v
 ```
 
-The GitHub Actions workflow runs the tests, validators, and schema parsing on Windows and Linux with Python 3.10 and 3.12. It also installs both Skills into a temporary root and validates the installed copies. `evals/routing-cases.json` is a human-run routing fixture: the test suite checks its shape and coverage, but does not execute the host's trigger selection.
+The GitHub Actions workflow runs the tests, validators, and schema parsing on Windows and Linux with Python 3.10 and 3.12. It also installs both Skills into a temporary root, validates the installed copies, and re-checks the recorded trigger evidence. CI never runs a host probe: `evals/trigger-observations.json` is produced locally by the maintainer and CI only verifies that it is internally consistent with `evals/routing-cases.json`.
 
 ## Security and boundaries
 
