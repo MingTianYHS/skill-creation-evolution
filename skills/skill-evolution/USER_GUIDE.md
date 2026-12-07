@@ -8,6 +8,7 @@ This guide describes the current executable prototype from a user report through
 - Run commands from the Skill Evolution directory (the directory containing this guide and `SKILL.md`). In a repository checkout, this is `skills/skill-evolution/`; after direct installation, it is the installed `skill-evolution/` directory.
 - The target Skill repository is accessible and the intended source path is known.
 - The source repository is clean before candidate preparation.
+- Keep the target Skill repository on stable line endings. If Git converts LF/CRLF during candidate checkout, `prepare` fails with a line-ending diagnostic and removes the candidate Worktree and branch. Add a `.gitattributes` containing `* text=auto eol=lf`, or set `core.autocrlf=false` for that repository, then retry.
 - You have authority to inspect the evidence and change the target Skill.
 - For a standalone user Skill, use its own Git repository and `--source-scope user`.
 - For a project Skill, use its parent repository and direct `.agents/skills/<skill-id>` path with `--source-scope project`. Do not create a nested Git repository.

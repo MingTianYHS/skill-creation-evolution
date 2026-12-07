@@ -22,6 +22,8 @@ For a project Skill directly under `.agents/skills/<skill-id>` in its parent rep
 
 The source repository must be clean, non-detached, and at the exact Git commit recorded by the proposal baseline. Project Skills remain parent-repository-managed; no nested Git repository is created. Candidate files live in a Git Worktree under the system temporary directory. The Worktree branch is created from the verified baseline; the live source checkout is not edited.
 
+If the candidate Worktree differs from the source only by line endings, `prepare` reports a CRLF/LF diagnostic and removes the candidate Worktree and branch. Normalize the target repository with `.gitattributes` (`* text=auto eol=lf`) or `core.autocrlf=false` before retrying. A failed `prepare` never leaves an unregistered Worktree or branch behind.
+
 ## 2. Optional: prepare an in-place branch
 
 Use this only when the operator explicitly accepts that the checked-out Skill directory will be edited and no running Agent/DSH session may read it during the change. It does not create another worktree.
